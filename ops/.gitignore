@@ -1,0 +1,136 @@
+﻿# Mi Trabajo en PowerShell
+
+## Historial de comandos
+Este archivo contiene el historial de comandos de PowerShell.
+
+## Cómo cargar el historial
+\\\powershell
+Import-Clixml -Path ".\historial_comandos.xml" | Add-History
+Get-History
+\\\
+"@ | Out-File -FilePath "C:\Users\USUARIO\Desktop\mi-trabajo-powershell\README.md" -Encoding utf8
+
+Write-Host "Proyecto creado en: C:\Users\USUARIO\Desktop\mi-trabajo-powershell" -ForegroundColor Green
+Start-Transcript -Path "C:\Users\USUARIO\Desktop\mi-sesion-20260331-184848.txt"Stop-Transcript
+Stop-Transcript
+# Script completo para guardar todo tu trabajo de PowerShell
+
+C:\Users\USUARIO\Desktop\mi-trabajo-powershell = "C:\Users\USUARIO\Desktop\powershell-work-20260331"
+New-Item -ItemType Directory -Path C:\Users\USUARIO\Desktop\mi-trabajo-powershell -Force | Out-Null
+
+Write-Host "Guardando trabajo en: C:\Users\USUARIO\Desktop\mi-trabajo-powershell" -ForegroundColor Cyan
+
+# 1. Guardar historial
+Write-Host "✓ Guardando historial..." -ForegroundColor Yellow
+Get-History | Export-Clixml -Path "C:\Users\USUARIO\Desktop\mi-trabajo-powershell\history.xml"
+Get-History | Out-File -FilePath "C:\Users\USUARIO\Desktop\mi-trabajo-powershell\history.txt"
+
+# 2. Guardar variables importantes (opcional)
+Write-Host "✓ Guardando variables..." -ForegroundColor Yellow
+Get-Variable | Out-File -FilePath "C:\Users\USUARIO\Desktop\mi-trabajo-powershell\variables.txt"
+
+# 3. Guardar módulos cargados
+Write-Host "✓ Guardando módulos..." -ForegroundColor Yellow
+Get-Module | Out-File -FilePath "C:\Users\USUARIO\Desktop\mi-trabajo-powershell\modules.txt"
+
+# 4. Crear script con todos los comandos
+Write-Host "✓ Creando script ejecutable..." -ForegroundColor Yellow
+ = Get-History | ForEach-Object { .CommandLine }
+ -join "
+" | Out-File -FilePath "C:\Users\USUARIO\Desktop\mi-trabajo-powershell\todos_comandos.ps1"
+
+Write-Host "
+✅ TODO GUARDADO EN: C:\Users\USUARIO\Desktop\mi-trabajo-powershell" -ForegroundColor Green
+Write-Host "Archivos creados:" -ForegroundColor Green
+Get-ChildItem C:\Users\USUARIO\Desktop\mi-trabajo-powershell | Select-Object Name, Length
+exit
+# Script completo para guardar todo tu trabajo de PowerShell
+
+C:\Users\USUARIO\Desktop\mi-trabajo-powershell = "C:\Users\USUARIO\Desktop\powershell-work-20260331"
+New-Item -ItemType Directory -Path C:\Users\USUARIO\Desktop\mi-trabajo-powershell -Force | Out-Null
+
+Write-Host "Guardando trabajo en: C:\Users\USUARIO\Desktop\mi-trabajo-powershell" -ForegroundColor Cyan
+
+# 1. Guardar historial
+Write-Host "✓ Guardando historial..." -ForegroundColor Yellow
+Get-History | Export-Clixml -Path "C:\Users\USUARIO\Desktop\mi-trabajo-powershell\history.xml"
+Get-History | Out-File -FilePath "C:\Users\USUARIO\Desktop\mi-trabajo-powershell\history.txt"
+
+# 2. Guardar variables importantes (opcional)
+Write-Host "✓ Guardando variables..." -ForegroundColor Yellow
+Get-Variable | Out-File -FilePath "C:\Users\USUARIO\Desktop\mi-trabajo-powershell\variables.txt"
+
+# 3. Guardar módulos cargados
+Write-Host "✓ Guardando módulos..." -ForegroundColor Yellow
+Get-Module | Out-File -FilePath "C:\Users\USUARIO\Desktop\mi-trabajo-powershell\modules.txt"
+
+# 4. Crear script con todos los comandos
+Write-Host "✓ Creando script ejecutable..." -ForegroundColor Yellow
+ = Get-History | ForEach-Object { .CommandLine }
+ -join "
+" | Out-File -FilePath "C:\Users\USUARIO\Desktop\mi-trabajo-powershell\todos_comandos.ps1"
+
+Write-Host "
+✅ TODO GUARDADO EN: C:\Users\USUARIO\Desktop\mi-trabajo-powershell" -ForegroundColor Green
+Write-Host "Archivos creados:" -ForegroundColor Green
+Get-ChildItem C:\Users\USUARIO\Desktop\mi-trabajo-powershell | Select-Object Name, Lengthcd      C:\Users\USUARIO\Desktop\mi-trabajo-powershellC:\Users\USUARIO\Desktop\mi-trabajo-powershell = "C:\Users\USUARIO\Desktop\powershell-work-20260331"C:\Users\USUARIO\Desktop\mi-trabajo-powershell = "C:\Users\USUARIO\Desktop\powershell-work-20260331"C:\Users\USUARIO\Desktop\mi-trabajo-powershell = "C:\Users\USUARIO\Desktop\powershell-work-20260331"C:\Users\USUARIO\Desktop\mi-trabajo-powershell = "C:\Users\USUARIO\Desktop\powershell-work-20260331"New-Item -ItemType Directory -Path C:\Users\USUARIO\Desktop\mi-trabajo-powershell -Force | Out-NullWrite-Host "Guardando historial..." -ForegroundColor Yellow
+Get-History | Export-Clixml -Path "C:\Users\USUARIO\Desktop\mi-trabajo-powershell\history.xml"
+Get-History | Out-File -FilePath "C:\Users\USUARIO\Desktop\mi-trabajo-powershell\history.txt"Write-Host "Guardando variables..." -ForegroundColor Yellow
+Get-Variable | Out-File -FilePath "C:\Users\USUARIO\Desktop\mi-trabajo-powershell\variables.txt"Write-Host "Guardando módulos..." -ForegroundColor Yellow
+Get-Module | Out-File -FilePath "C:\Users\USUARIO\Desktop\mi-trabajo-powershell\modules.txt"Write-Host "Guardando módulos..." -ForegroundColor Yellow
+Get-Module | Out-File -FilePath "C:\Users\USUARIO\Desktop\mi-trabajo-powershell\modules.txt"
+cd -LocationGet-ChildItem
+Get-Content history.txt -Head 10
+cd  initcd C:\Users\USUARIO\Desktop\mi-trabajo-powershell
+
+# Inicializar git
+git init
+
+# Crear README.md
+@"
+# Mi Trabajo en PowerShell
+
+## Fecha
+31/03/2026 18:48
+
+## Contenido
+- **history.xml** - Historial en formato XML (para importar)
+- **history.txt** - Historial en texto plano
+- **todos_comandos.ps1** - Script con todos los comandos ejecutados
+- **variables.txt** - Variables de la sesión
+- **modules.txt** - Módulos cargados
+
+## Cómo usar este repositorio
+
+### Cargar el historial en PowerShell
+\\\powershell
+Import-Clixml -Path ".\history.xml" | Add-History
+Get-History
+\\\
+
+### Ver comandos en texto
+\\\powershell
+Get-Content .\history.txt
+\\\
+
+### Ejecutar todos los comandos
+\\\powershell
+.\todos_comandos.ps1
+\\\
+"@ | Out-File -FilePath README.md -Encoding utf8
+
+# Crear .gitignore
+@"
+# Archivos temporales
+*.tmp
+*.log
+*.suo
+*.user
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Credenciales (si las hay)
+*cred*.xml
+*secret*.txt
