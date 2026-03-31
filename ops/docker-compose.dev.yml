@@ -16,7 +16,7 @@ services:
   api:
     build:
       context: ../api
-    container_name: scm-api
+    container_name: scmdb
     restart: unless-stopped
     depends_on:
       - db
